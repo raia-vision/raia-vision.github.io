@@ -21,15 +21,15 @@
     sec.className = "proj rv"; sec.id = p.id; sec.style.setProperty("--c", p.accent);
     sec.innerHTML = '<div class="proj-head">' + (p.name ? '<h3><i></i>' + p.name + '</h3>' : '') +
       '<div class="proj-meta"><b>' + p.tag + '</b>' + p.text + '</div></div>' +
-      '<div class="row-wrap"><button class="row-btn prev" type="button" aria-label="Scroll left">' + ARROW + '</button>' +
-      '<div class="row"></div><button class="row-btn next" type="button" aria-label="Scroll right">' + ARROW + '</button></div>';
+      '<div class="row-wrap"><button class="row-btn prev" type="button" aria-label="' + t("Scroll left") + '">' + ARROW + '</button>' +
+      '<div class="row"></div><button class="row-btn next" type="button" aria-label="' + t("Scroll right") + '">' + ARROW + '</button></div>';
     var row = sec.querySelector(".row"), first = flat.length, start = p.start || 0;
     p.clips.forEach(function (c, i) {
       var idx = flat.length; flat.push({ p: p, c: c, name: label, first: first, count: p.clips.length });
       var b = document.createElement("button");
       b.className = "card " + c.kind; b.style.setProperty("--c", p.accent);
       b.style.setProperty("--i", Math.min(Math.max(i - start, 0), 6));
-      b.setAttribute("aria-label", "Play " + label + " - " + c.title);
+      b.setAttribute("aria-label", t("Play") + " " + label + " - " + c.title);
       b.innerHTML = '<img loading="lazy" decoding="async" draggable="false" src="posters/' + c.slug + '.jpg" alt="' + label + ' - ' + c.title + '">' +
         '<span class="p"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="#fff"/></svg></span><span class="t">' + c.title + '</span>';
       b.dataset.idx = idx;
@@ -47,17 +47,17 @@
       var same = tags.filter(function (g) { return g[0] === extra[0]; })[0];
       if (same) same[1] = same[1].concat(extra[1]); else tags.push([extra[0], extra[1]]);
     });
-    var html = '<ul class="tools" aria-label="Tools used">' + tags.map(function (g) {
+    var html = '<ul class="tools" aria-label="' + t("Tools used") + '">' + tags.map(function (g) {
       return '<li><b>' + g[0] + '</b>' + g[1].map(function (t) { return '<span>#' + t + '</span>'; }).join(" ") + '</li>';
     }).join("") + '</ul>';
     var m = p.making;
     if (m) {
-      html += '<div class="making"><h4>How it’s made</h4><p class="role">' + m.role + '</p><ol class="steps">' +
+      html += '<div class="making"><h4>' + t("How it’s made") + '</h4><p class="role">' + m.role + '</p><ol class="steps">' +
         m.steps.map(function (s) { return '<li><b>' + s[0] + '</b><span>' + s[1] + '</span></li>'; }).join("") + '</ol>' +
         m.refs.map(function (r) {
           return '<div class="refs"><h5>' + r.title + '</h5><div class="ref-grid">' + r.items.map(function (i) {
             var src = "assets/making/" + i[0] + ".jpg";
-            return '<a href="' + src + '" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="' + src + '" alt="' + i[1] + ' reference"><span>' + i[1] + '</span></a>';
+            return '<a href="' + src + '" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="' + src + '" alt="' + i[1] + ' ' + t("reference") + '"><span>' + i[1] + '</span></a>';
           }).join("") + '</div></div>';
         }).join("") + '</div>';
     }
@@ -164,7 +164,7 @@
     lv.style.aspectRatio = h ? "16/9" : "9/16";
     lv.style.height = h ? "auto" : "min(100%, 78dvh)";
     lv.style.width = h ? "min(100%, 1200px)" : "auto";
-    cap.textContent = it.name + " / " + it.c.title + "   (" + (cur - it.first + 1) + " of " + it.count + ")";
+    cap.textContent = it.name + " / " + it.c.title + "   (" + (cur - it.first + 1) + " " + t("of") + " " + it.count + ")";
     lv.play().catch(function () {});
   }
   function step(d) { var it = flat[cur]; show(it.first + (cur - it.first + d + it.count) % it.count); }

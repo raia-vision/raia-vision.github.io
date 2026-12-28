@@ -223,3 +223,13 @@ html{overflow-x:clip}
 .ref-grid span{display:block;padding:7px 10px;font-size:12px;color:var(--muted)}
 .fan-note{margin-top:14px;font-size:12px;color:var(--muted);max-width:760px}
 @media(max-width:860px){.steps{grid-template-columns:1fr}.ref-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* EN / RU switch */
+.lang{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:99px}
+.lang button{font:inherit;font-size:12px;letter-spacing:.08em;color:var(--muted);background:none;border:0;border-radius:99px;padding:5px 10px;cursor:pointer}
+.lang button:hover{color:var(--fg)}
+.lang button[aria-pressed="true"]{background:var(--fg);color:#0a0612;font-weight:600}
+/* VT323 has no Cyrillic, Handjet stands in for those letters */
+:lang(ru) .about-text,:lang(ru) .inset b,:lang(ru) .cam{font-family:"VT323","Handjet",ui-monospace,monospace}
+html:lang(ru) .hero .title-row h1{font-size:clamp(28px,3.7vw,52px)}
+@media(min-width:701px) and (max-width:1000px){html:lang(ru) .nav nav{gap:12px;font-size:11px;letter-spacing:.08em}}
