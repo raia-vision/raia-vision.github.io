@@ -33,29 +33,17 @@ window.GROUPS = [
         clips: [
           { slug: "clearer-performers", title: "Clearer — high performers", kind: "v" },
           { slug: "clearer-barista", title: "Clearer — barista story", kind: "v" },
-          { slug: "clearer-month", title: "Clearer — a month ago", kind: "v" },
-          { slug: "clearer-voice", title: "Clearer — voice test", kind: "v" },
+          { slug: "clearer-month-v5", title: "Clearer — a month ago", kind: "v" },
+          { slug: "clearer-cta", title: "Clearer — call to action", kind: "v" },
           { slug: "clearer-badnews", title: "Clearer — bad news", kind: "v" },
-          { slug: "clearer-hobbies", title: "Clearer — hobbies list", kind: "v" },
+          { slug: "clearer-duolingo", title: "Clearer — like Duolingo", kind: "v" },
+          { slug: "clearer-badnews-v2", title: "Clearer — speech skill", kind: "v" },
           { slug: "slate-messing", title: "Slate AI — no more retakes", kind: "v" },
           { slug: "slate-creators", title: "Slate AI — creators’ tool", kind: "v" },
           { slug: "slate-viral", title: "Slate AI — going viral", kind: "v" },
           { slug: "slate-script", title: "Slate AI — no memorising", kind: "v" },
           { slug: "slate-onetake", title: "Slate AI — one take", kind: "v" },
           { slug: "slate-lavalier", title: "Slate AI — lavalier mic POV", kind: "v" }
-        ]
-      },
-      {
-        id: "higgsfield", name: "Higgsfield", tag: "Test assignment · 16:9 product video", accent: "#b7f700",
-        text: "A product video for an AI website builder, made as a test assignment.",
-        clips: [ { slug: "higgsfield", title: "AI website builder", kind: "h" } ]
-      },
-      {
-        id: "syntx", name: "Syntx", tag: "Test assignments · 9:16 ads", accent: "#ff6a1f",
-        text: "Two short ads for an AI video platform, made as test assignments.",
-        clips: [
-          { slug: "syntx-1", title: "Test assignment 1", kind: "v" },
-          { slug: "syntx-2", title: "Test assignment 2", kind: "v" }
         ]
       },
       {
@@ -90,20 +78,21 @@ window.GROUPS = [
       {
         id: "experiments", name: "", tag: "Experiments · latest AI video", accent: "#8b5cff",
         text: "Personal projects exploring what the newest AI video tools can do.",
-        start: 2,   // the row opens on this clip; earlier and later ones are reached by scrolling
+        start: 1,   // the row opens on this clip; earlier and later ones are reached by scrolling
         clips: [
           { slug: "own-film-characters", title: "Film characters", kind: "v" },
-          { slug: "own-dragon-selfie", title: "Dragon series — selfie", kind: "v" },
-          { slug: "own-mermaid", title: "Mermaid", kind: "v" },
           { slug: "own-hippogriff", title: "Hippogriff flight", kind: "v" },
-          { slug: "own-venice", title: "Venice witch", kind: "v" },
-          { slug: "own-witch", title: "Forest witch", kind: "v" },
-          { slug: "own-throne", title: "Throne kitten", kind: "v" },
           { slug: "dragon-candle", title: "Dragon series — candle", kind: "v" },
+          { slug: "own-venice", title: "Venice witch", kind: "v" },
           { slug: "dragon-street", title: "Dragon series — street", kind: "v" },
+          { slug: "own-dragon-selfie", title: "Dragon series — selfie", kind: "v" },
+          { slug: "syntx-1", title: "Syntx — test assignment 1", kind: "v" },
+          { slug: "syntx-2", title: "Syntx — test assignment 2", kind: "v" },
+          { slug: "own-throne", title: "Throne kitten", kind: "v" },
           { slug: "own-retro", title: "Retro music video", kind: "v" },
           { slug: "own-anime-edit", title: "Film and anime edit", kind: "v" },
-          { slug: "own-dragon-bee", title: "Dragon series — bee costume", kind: "v" }
+          { slug: "own-dragon-bee", title: "Dragon series — bee costume", kind: "v" },
+          { slug: "own-mermaid", title: "Mermaid", kind: "v" }
         ]
       }
     ]
