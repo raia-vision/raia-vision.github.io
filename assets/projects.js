@@ -24,6 +24,24 @@ window.PROJECTS = [
     ]
   },
   {
+    id: "appads", name: "Clearer & Slate AI", tag: "AI UGC app ads · 9:16", accent: "#3b9dff",
+    text: "AI content generation in a UGC style for two mobile apps.",
+    clips: [
+      { slug: "clearer-performers", title: "Clearer — high performers", kind: "v" },
+      { slug: "clearer-barista", title: "Clearer — barista story", kind: "v" },
+      { slug: "clearer-month", title: "Clearer — a month ago", kind: "v" },
+      { slug: "clearer-voice", title: "Clearer — voice test", kind: "v" },
+      { slug: "clearer-badnews", title: "Clearer — bad news", kind: "v" },
+      { slug: "clearer-hobbies", title: "Clearer — hobbies list", kind: "v" },
+      { slug: "slate-messing", title: "Slate AI — no more retakes", kind: "v" },
+      { slug: "slate-creators", title: "Slate AI — creators’ tool", kind: "v" },
+      { slug: "slate-viral", title: "Slate AI — going viral", kind: "v" },
+      { slug: "slate-script", title: "Slate AI — no memorising", kind: "v" },
+      { slug: "slate-onetake", title: "Slate AI — one take", kind: "v" },
+      { slug: "slate-lavalier", title: "Slate AI — lavalier mic POV", kind: "v" }
+    ]
+  },
+  {
     id: "higgsfield", name: "Higgsfield", tag: "Test assignment · 16:9 product video", accent: "#b7f700",
     text: "A product video for an AI website builder, made as a test assignment.",
     clips: [ { slug: "higgsfield", title: "AI website builder", kind: "h" } ]
@@ -47,6 +65,13 @@ window.PROJECTS = [
       { slug: "ik-tips", title: "Parenting tips", kind: "v" },
       { slug: "ik-kids", title: "Kid characters", kind: "v" }
     ]
+  },
+  {
+    id: "hogwarts", name: "Raia in Hogwarts", tag: "AI series · 15 episodes · 9:16", accent: "#e8b84a",
+    text: "Vertical entertainment series: AI-generated scenes and dialogue, consistent characters across episodes, edit and subtitles in After Effects.",
+    clips: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(function (n) {
+      return { slug: "hogwarts-ep" + n, title: "Episode " + n, kind: "v" };
+    })
   },
   {
     id: "personal", name: "Personal AI work", tag: "Experiments · latest AI video", accent: "#8b5cff",
