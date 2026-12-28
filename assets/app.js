@@ -31,46 +31,96 @@
       b.setAttribute("aria-label", "Play " + label + " - " + c.title);
       b.innerHTML = '<img loading="lazy" decoding="async" draggable="false" src="posters/' + c.slug + '.jpg" alt="' + label + ' - ' + c.title + '">' +
         '<span class="p"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="#fff"/></svg></span><span class="t">' + c.title + '</span>';
-      b.addEventListener("click", function () { open(idx); });
+      b.dataset.idx = idx;
       row.appendChild(b);
     });
     carousel(sec, row, start);
     return sec;
   }
 
-  // one row: arrows, mouse drag, and an optional starting position
+  // one row: an endless loop, one video per arrow press, mouse drag
+  // Rows that overflow get a copy of themselves on each side; after every scroll the
+  // position is moved back into the middle set, which looks identical.
   function carousel(sec, row, start) {
-    var prev = sec.querySelector(".row-btn.prev"), next = sec.querySelector(".row-btn.next"), touched = false;
-    function update() {
-      var max = row.scrollWidth - row.clientWidth;
-      prev.hidden = row.scrollLeft <= 4; next.hidden = row.scrollLeft >= max - 4;
+    var prev = sec.querySelector(".row-btn.prev"), next = sec.querySelector(".row-btn.next");
+    var cards = Array.prototype.slice.call(row.children), n = cards.length;
+    var loop = false, index = start, target = null, timer = 0, down = null, moved = false;
+    function step() {                             // exact, with sub-pixels, so nothing drifts
+      var s = getComputedStyle(row), per = parseFloat(s.getPropertyValue("--n")), gap = parseFloat(s.columnGap) || 0;
+      return (row.clientWidth - (per - 1) * gap) / per + gap;
     }
-    function place() {
-      if (!touched && row.children[start]) row.scrollLeft = row.children[start].offsetLeft - row.children[0].offsetLeft;
-      update();
+    function build(want) {
+      if (want === loop) return;
+      loop = want;
+      row.querySelectorAll("[data-copy]").forEach(function (x) { x.remove(); });
+      if (!want) return;
+      var before = document.createDocumentFragment(), after = document.createDocumentFragment();
+      cards.forEach(function (card) {
+        [before, after].forEach(function (f) {
+          var copy = card.cloneNode(true);
+          copy.setAttribute("data-copy", ""); copy.setAttribute("aria-hidden", "true"); copy.tabIndex = -1;
+          f.appendChild(copy);
+        });
+      });
+      row.insertBefore(before, cards[0]); row.appendChild(after);
     }
-    function page(dir) { touched = true; row.scrollBy({ left: dir * row.clientWidth * 0.8, behavior: "smooth" }); }
-    prev.addEventListener("click", function () { page(-1); });
-    next.addEventListener("click", function () { page(1); });
-    row.addEventListener("scroll", update, { passive: true });
-    ["wheel", "touchstart", "keydown"].forEach(function (t) { row.addEventListener(t, function () { touched = true; }, { passive: true }); });
+    // returns how far the row was moved (0 or one full set)
+    function recentre() {
+      if (!loop) return 0;
+      var set = step() * n, x = row.scrollLeft, shift = x < set - 2 ? set : x >= 2 * set - 2 ? -set : 0;
+      if (shift) row.scrollLeft = x + shift;
+      return shift;
+    }
+    function layout() {
+      build(n > parseFloat(getComputedStyle(row).getPropertyValue("--n")));
+      prev.hidden = next.hidden = !loop;
+      target = null;
+      row.scrollLeft = loop ? step() * (n + index) : 0;
+    }
+    function settle() {
+      if (down || !loop) return;
+      target = null; recentre();
+      index = ((Math.round(row.scrollLeft / step()) % n) + n) % n;
+    }
+    function move(dir) {
+      if (!loop) return;
+      var s = step(), set = s * n;
+      if (target === null) { recentre(); target = (Math.round(row.scrollLeft / s) + dir) * s; }
+      else {
+        target += dir * s;                          // pressed again while still moving
+        var shift = target < set / 2 ? set : target > set * 2.5 ? -set : 0;
+        if (shift) { row.scrollLeft += shift; target += shift; }
+      }
+      row.scrollTo({ left: target, behavior: "smooth" });
+    }
+    prev.addEventListener("click", function () { move(-1); });
+    next.addEventListener("click", function () { move(1); });
+    row.addEventListener("scroll", function () { clearTimeout(timer); timer = setTimeout(settle, 140); }, { passive: true });
 
-    var down = null, moved = false;
     row.addEventListener("pointerdown", function (e) {
       if (e.pointerType !== "mouse" || e.button !== 0) return;
+      recentre(); target = null;
       down = { x: e.clientX, left: row.scrollLeft }; moved = false;
     });
     window.addEventListener("pointermove", function (e) {
       if (!down) return;
       var dx = e.clientX - down.x;
       if (!moved && Math.abs(dx) < 6) return;
-      moved = touched = true; row.classList.add("drag"); row.scrollLeft = down.left - dx;
+      moved = true; row.classList.add("drag"); row.scrollLeft = down.left - dx;
+      down.left += recentre();
     });
-    window.addEventListener("pointerup", function () { down = null; row.classList.remove("drag"); });
-    row.addEventListener("click", function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+    window.addEventListener("pointerup", function () {
+      if (!down) return;
+      down = null; row.classList.remove("drag"); settle();
+    });
+    row.addEventListener("click", function (e) {
+      var card = e.target.closest(".card");
+      if (moved) { moved = false; e.preventDefault(); return; }
+      if (card) open(+card.dataset.idx);
+    });
 
-    if ("ResizeObserver" in window) new ResizeObserver(place).observe(row);
-    else { window.addEventListener("resize", place); setTimeout(place, 0); }
+    if ("ResizeObserver" in window) new ResizeObserver(layout).observe(row);
+    else { window.addEventListener("resize", layout); setTimeout(layout, 0); }
   }
 
   // showreel
@@ -142,7 +192,7 @@
   // scroll reveal
   var els = document.querySelectorAll(".rv, .contact, .about");
   if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); if (x.target.id === "about") startTyping(); io.unobserve(x.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+    var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); x.target.querySelectorAll(".card img").forEach(function (i) { i.loading = "eager"; }); if (x.target.id === "about") startTyping(); io.unobserve(x.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
     els.forEach(function (e) { e.classList.add("rv"); io.observe(e); });
   } else { els.forEach(function (e) { e.classList.add("in"); }); startTyping(); }
 })();
