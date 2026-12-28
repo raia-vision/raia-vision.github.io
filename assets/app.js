@@ -11,7 +11,8 @@
     g.projects.forEach(function (p) { box.appendChild(project(p, g)); });
     work.appendChild(box);
     var li = document.createElement("li"), a = document.createElement("a");
-    a.href = "#" + g.id; a.textContent = g.name;
+    a.href = "#" + g.id; a.className = "chip-" + g.id;
+    a.innerHTML = "<b>" + g.name + "</b><span>" + g.note + "</span>";
     li.appendChild(a); chips.appendChild(li);
   });
 

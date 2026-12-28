@@ -3,7 +3,7 @@
 // Three groups; each project is one scrollable row. A new series goes into the "series" group.
 window.GROUPS = [
   {
-    id: "apps", name: "App Ads",
+    id: "apps", name: "App Ads", note: "Mobile app creatives",
     projects: [
       {
         id: "prequel-hula", name: "Prequel & Hula", tag: "AI photo & video apps · 9:16 ads", accent: "#ff4d6d",
@@ -55,7 +55,7 @@ window.GROUPS = [
     ]
   },
   {
-    id: "series", name: "Series",
+    id: "series", name: "AI Series", note: "Raia in Hogwarts · 15 episodes",
     projects: [
       {
         id: "hogwarts", name: "Raia in Hogwarts", tag: "AI series · 15 episodes · 9:16", accent: "#e8b84a",
@@ -67,7 +67,7 @@ window.GROUPS = [
     ]
   },
   {
-    id: "personal", name: "Personal AI Work",
+    id: "personal", name: "Personal AI Work", note: "Latest experiments",
     projects: [
       {
         id: "experiments", name: "", tag: "Experiments · latest AI video", accent: "#8b5cff",

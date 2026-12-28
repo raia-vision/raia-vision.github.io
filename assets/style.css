@@ -166,3 +166,29 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;justify-items:center;align
   .clock{right:3%;bottom:3%}
 }
 @media(prefers-reduced-motion:reduce){.cctv::after,.rec i,.type.typing .vis::after,.scan::before{animation:none}}
+
+/* group buttons under the showreel */
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.chips a{display:flex;flex-direction:column;justify-content:center;gap:4px;height:100%;padding:18px 22px;border-radius:18px;background:#ffffff06;color:var(--fg)}
+.chips b{font-size:clamp(17px,1.9vw,26px);font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.chips span{font-size:13px;color:var(--muted)}
+.chips a:hover{transform:translateY(-3px)}
+.chips .chip-series{border-color:#e8b84a;background:linear-gradient(120deg,#e8b84a2e,#8b5cff24);box-shadow:0 0 44px -12px #e8b84a99}
+.chips .chip-series span{color:#f3d38a}
+.nav .nav-series{color:#e8b84a}
+@media(max-width:700px){.chips{grid-template-columns:1fr}.chips a{padding:13px 18px}}
+
+/* AI Series gets more room on desktop */
+#series .group-title{background:linear-gradient(100deg,#fff 10%,#f3d38a 55%,#e8b84a);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(min-width:1101px){
+  #series{position:relative;isolation:isolate;padding-bottom:clamp(10px,1.4vw,20px)}
+  #series::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:linear-gradient(180deg,#e8b84a17,#8b5cff0d 60%,transparent);border-top:1px solid #e8b84a66}
+  #series .group-title{font-size:clamp(76px,7.4vw,112px)}
+  #series .proj-head h3{font-size:clamp(34px,3vw,42px)}
+  #series .proj-meta{font-size:16px;max-width:860px}
+  #series .row{--n:4}
+  #series .card .t{font-size:17px;left:18px;bottom:16px}
+}
+
+/* the full-width band must not add sideways scroll */
+html{overflow-x:clip}
