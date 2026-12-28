@@ -6,44 +6,38 @@ window.GROUPS = [
     id: "apps", name: "App Ads",
     projects: [
       {
-        id: "hula", name: "Hula", tag: "AI video & photo effects app · 9:16 ads", accent: "#ff4d6d",
-        text: "Selfie-to-viral-video ads for a mobile AI effects app.",
+        id: "prequel-hula", name: "Prequel & Hula", tag: "AI photo & video apps · 9:16 ads", accent: "#ff4d6d",
+        text: "Selfie-to-video and effect-driven ads for two AI photo and video apps.",
         clips: [
-          { slug: "hula-fairy", title: "Fairy", kind: "v" },
-          { slug: "hula-vampire", title: "Vampire", kind: "v" },
-          { slug: "hula-boxer", title: "Boxer", kind: "v" },
-          { slug: "hula-baby", title: "Baby boss", kind: "v" },
-          { slug: "hula-cartoon", title: "Cartoon", kind: "v" },
-          { slug: "hula-street", title: "Street style", kind: "v" }
-        ]
-      },
-      {
-        id: "prequel", name: "Prequel", tag: "AI photo & video editor · 9:16 ads", accent: "#ff9f1c",
-        text: "Effect-driven creatives for an AI photo and video editor.",
-        clips: [
-          { slug: "prequel-1", title: "Transform into art", kind: "v" },
-          { slug: "prequel-2", title: "Sunset lamp", kind: "v" },
-          { slug: "prequel-3", title: "Create without limits", kind: "v" },
-          { slug: "prequel-4", title: "Photo into a masterpiece", kind: "v" }
+          { slug: "hula-fairy", title: "Hula — Fairy", kind: "v" },
+          { slug: "hula-vampire", title: "Hula — Vampire", kind: "v" },
+          { slug: "hula-boxer", title: "Hula — Boxer", kind: "v" },
+          { slug: "hula-baby", title: "Hula — Baby boss", kind: "v" },
+          { slug: "hula-cartoon", title: "Hula — Cartoon", kind: "v" },
+          { slug: "hula-street", title: "Hula — Street style", kind: "v" },
+          { slug: "prequel-1", title: "Prequel — Transform into art", kind: "v" },
+          { slug: "prequel-2", title: "Prequel — Sunset lamp", kind: "v" },
+          { slug: "prequel-3", title: "Prequel — Create without limits", kind: "v" },
+          { slug: "prequel-4", title: "Prequel — Photo into a masterpiece", kind: "v" }
         ]
       },
       {
         id: "appads", name: "Clearer & Slate AI", tag: "AI UGC app ads · 9:16", accent: "#3b9dff",
         text: "AI content generation in a UGC style for two mobile apps.",
         clips: [
+          { slug: "slate-messing", title: "Slate AI — no more retakes", kind: "v" },
+          { slug: "slate-creators", title: "Slate AI — creators’ tool", kind: "v" },
+          { slug: "slate-viral", title: "Slate AI — going viral", kind: "v" },
+          { slug: "slate-script", title: "Slate AI — no memorising", kind: "v" },
+          { slug: "slate-onetake", title: "Slate AI — one take", kind: "v" },
+          { slug: "slate-lavalier", title: "Slate AI — lavalier mic POV", kind: "v" },
           { slug: "clearer-performers", title: "Clearer — high performers", kind: "v" },
           { slug: "clearer-barista", title: "Clearer — barista story", kind: "v" },
           { slug: "clearer-month-v5", title: "Clearer — a month ago", kind: "v" },
           { slug: "clearer-cta", title: "Clearer — call to action", kind: "v" },
           { slug: "clearer-badnews", title: "Clearer — bad news", kind: "v" },
           { slug: "clearer-duolingo", title: "Clearer — like Duolingo", kind: "v" },
-          { slug: "clearer-badnews-v2", title: "Clearer — speech skill", kind: "v" },
-          { slug: "slate-messing", title: "Slate AI — no more retakes", kind: "v" },
-          { slug: "slate-creators", title: "Slate AI — creators’ tool", kind: "v" },
-          { slug: "slate-viral", title: "Slate AI — going viral", kind: "v" },
-          { slug: "slate-script", title: "Slate AI — no memorising", kind: "v" },
-          { slug: "slate-onetake", title: "Slate AI — one take", kind: "v" },
-          { slug: "slate-lavalier", title: "Slate AI — lavalier mic POV", kind: "v" }
+          { slug: "clearer-badnews-v2", title: "Clearer — speech skill", kind: "v" }
         ]
       },
       {
