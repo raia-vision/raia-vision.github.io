@@ -193,13 +193,13 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;justify-items:center;align
 /* the full-width band must not add sideways scroll */
 html{overflow-x:clip}
 
-/* headline extras */
-.hero h1{margin-bottom:14px}
-.sub{color:var(--muted);font-size:clamp(14px,1.6vw,20px);letter-spacing:.02em;margin-bottom:18px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:clamp(22px,3vw,36px)}
-.resume{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:99px;background:var(--grad);color:#fff;font-weight:700;font-size:15px;transition:transform .2s,box-shadow .2s}
-.resume:hover{transform:translateY(-2px);box-shadow:0 14px 34px -14px #8b5cff}
-.resume svg{width:18px;height:18px}
+/* headline extras: subtitle and a small resume button in one line under the job title */
+.hero h1{margin-bottom:16px}
+.title-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:clamp(24px,3.4vw,42px)}
+.sub{color:var(--muted);font-size:clamp(14px,1.5vw,18px);letter-spacing:.02em}
+.resume{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:99px;border:1px solid #8b5cff88;color:var(--fg);font-weight:600;font-size:13px;line-height:1.2;transition:background .2s,border-color .2s}
+.resume:hover{background:#8b5cff;border-color:#8b5cff}
+.resume svg{width:14px;height:14px}
 
 /* tools, making-of, fan note */
 .tools{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--muted)}
