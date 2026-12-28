@@ -92,3 +92,27 @@ window.GROUPS = [
     ]
   }
 ];
+
+// Tool hashtags shown under every project. A project can add its own through "more".
+window.TOOLS = [
+  ["Edit", ["AdobeAfterEffects"]],
+  ["AI video", ["Seedance", "Veo3"]],
+  ["AI image", ["GPTImage2", "NanoBanana"]]
+];
+
+(function () {
+  var series = window.GROUPS[1].projects[0];       // Raia in Hogwarts
+  series.more = [["AI video", ["Magi2", "MiniMax"]], ["AI audio", ["ElevenLabs"]]];
+  series.note = "Fan-made, non-commercial project. Harry Potter and Hogwarts belong to their respective rights holders; this series is not affiliated with or endorsed by them.";
+  series.making = {
+    role: "My role: idea, script, direction, character and location design, generation, voices and edit.",
+    steps: [
+      ["Story and script", "Season arc, then a scene-by-scene script for each episode."],
+      ["Reference library", "Sheets for every character, the dragon and each location, so they stay the same from shot to shot."],
+      ["Image and video generation", "Shots are generated from those references, then selected and regenerated where needed."],
+      ["Voices", "A separate voice for each character, with lines kept in one library."],
+      ["Edit", "Cut, sound, titles and subtitles in Adobe After Effects."]
+    ],
+    refs: [{"title":"Character references","items":[["raia","Raia"],["finn","Finn"],["mara","Mara"],["vale","Vale"]]},{"title":"Dragon references","items":[["gnocci","Gnocci"],["gnocci-halloween","Gnocci, Halloween episode"]]},{"title":"Location references","items":[["corridor","Corridor, day"],["corridor-night","Corridor, night"],["hogsmeade","Hogsmeade, winter"],["great-hall","Great Hall, Halloween"]]}]
+  };
+})();

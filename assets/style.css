@@ -192,3 +192,32 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;justify-items:center;align
 
 /* the full-width band must not add sideways scroll */
 html{overflow-x:clip}
+
+/* headline extras */
+.hero h1{margin-bottom:14px}
+.sub{color:var(--muted);font-size:clamp(14px,1.6vw,20px);letter-spacing:.02em;margin-bottom:18px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:clamp(22px,3vw,36px)}
+.resume{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:99px;background:var(--grad);color:#fff;font-weight:700;font-size:15px;transition:transform .2s,box-shadow .2s}
+.resume:hover{transform:translateY(-2px);box-shadow:0 14px 34px -14px #8b5cff}
+.resume svg{width:18px;height:18px}
+
+/* tools, making-of, fan note */
+.tools{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--muted)}
+.tools b{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg);font-weight:600;margin-right:8px}
+.tools span{color:var(--c);white-space:nowrap;margin-right:4px}
+.making{margin-top:clamp(22px,3vw,38px);padding:clamp(18px,2.6vw,32px);border:1px solid var(--line);border-radius:22px;background:#ffffff05}
+.making h4{font-size:clamp(22px,2.4vw,32px);font-weight:800;letter-spacing:-.02em}
+.making .role{color:var(--fg);font-size:15px;margin:6px 0 18px}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:8px}
+.steps li{counter-increment:s;border-top:2px solid var(--c);padding-top:10px}
+.steps li::before{content:"0" counter(s);font-size:12px;font-weight:700;color:var(--c);letter-spacing:.1em}
+.steps b{display:block;font-size:14px;margin:2px 0 4px}
+.steps span{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+.refs h5{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin:20px 0 10px}
+.ref-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ref-grid a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#111;transition:border-color .2s,transform .2s}
+.ref-grid a:hover{border-color:var(--c);transform:translateY(-3px)}
+.ref-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ref-grid span{display:block;padding:7px 10px;font-size:12px;color:var(--muted)}
+.fan-note{margin-top:14px;font-size:12px;color:var(--muted);max-width:760px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}.ref-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

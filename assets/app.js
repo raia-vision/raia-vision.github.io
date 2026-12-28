@@ -35,8 +35,34 @@
       b.dataset.idx = idx;
       row.appendChild(b);
     });
+    sec.insertAdjacentHTML("beforeend", extras(p));
     carousel(sec, row, start);
     return sec;
+  }
+
+  // under each row: tool hashtags, then the fan note and "how it's made" where a project has them
+  function extras(p) {
+    var tags = (window.TOOLS || []).map(function (g) { return [g[0], g[1].slice()]; });
+    (p.more || []).forEach(function (extra) {
+      var same = tags.filter(function (g) { return g[0] === extra[0]; })[0];
+      if (same) same[1] = same[1].concat(extra[1]); else tags.push([extra[0], extra[1]]);
+    });
+    var html = '<ul class="tools" aria-label="Tools used">' + tags.map(function (g) {
+      return '<li><b>' + g[0] + '</b>' + g[1].map(function (t) { return '<span>#' + t + '</span>'; }).join(" ") + '</li>';
+    }).join("") + '</ul>';
+    var m = p.making;
+    if (m) {
+      html += '<div class="making"><h4>How it’s made</h4><p class="role">' + m.role + '</p><ol class="steps">' +
+        m.steps.map(function (s) { return '<li><b>' + s[0] + '</b><span>' + s[1] + '</span></li>'; }).join("") + '</ol>' +
+        m.refs.map(function (r) {
+          return '<div class="refs"><h5>' + r.title + '</h5><div class="ref-grid">' + r.items.map(function (i) {
+            var src = "assets/making/" + i[0] + ".jpg";
+            return '<a href="' + src + '" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="' + src + '" alt="' + i[1] + ' reference"><span>' + i[1] + '</span></a>';
+          }).join("") + '</div></div>';
+        }).join("") + '</div>';
+    }
+    if (p.note) html += '<p class="fan-note">' + p.note + '</p>';
+    return html;
   }
 
   // one row: an endless loop, one video per arrow press, mouse drag
